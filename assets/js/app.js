@@ -154,7 +154,8 @@
     if (linksEl && SITE.links) {
       linksEl.innerHTML = SITE.links.map(function (l) {
         var attrs = /^https?:/.test(l.href) ? ' target="_blank" rel="noopener noreferrer"' : "";
-        return '<a class="btn btn--ghost" href="' + escapeHtml(l.href) + '"' + attrs + '>' +
+        var cls = l.primary ? "btn btn--primary" : "btn btn--ghost";
+        return '<a class="' + cls + '" href="' + escapeHtml(l.href) + '"' + attrs + '>' +
           icon(l.icon) + '<span>' + escapeHtml(l.label) + '</span></a>';
       }).join("");
     }
@@ -499,9 +500,11 @@
       { kind: "页面", label: "技能栈", hint: "Skills", act: function () { scrollToSection("skills"); } },
       { kind: "页面", label: "经历", hint: "Timeline", act: function () { scrollToSection("timeline"); } },
       { kind: "页面", label: "联系我", hint: "Contact", act: function () { scrollToSection("contact"); } },
-      { kind: "操作", label: "切换深浅色主题", hint: "Theme", act: function () { setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); } },
-      { kind: "操作", label: "复制邮箱地址", hint: "Copy", act: function () { copyText(SITE.email || "").then(function () { toast("邮箱已复制"); }); } }
+      { kind: "操作", label: "切换深浅色主题", hint: "Theme", act: function () { setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); } }
     ];
+    if (SITE.email) {
+      items.push({ kind: "操作", label: "复制邮箱地址", hint: "Copy", act: function () { copyText(SITE.email).then(function () { toast("邮箱已复制"); }); } });
+    }
     POSTS.forEach(function (p) {
       items.push({ kind: "文章", label: p.title, hint: (p.tags || []).join(" / "), act: function () { openPost(p.slug); } });
     });

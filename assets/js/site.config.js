@@ -16,7 +16,7 @@ window.SITE = {
   ],
   bio: "我写代码，也写关于代码的思考。关注 Web 性能、交互设计与工程化，喜欢把复杂系统拆成可以讲清楚的小块。目前在一家做开发者工具的公司负责前端架构，业余时间维护几个开源项目。",
 
-  email: "3632893181@qq.com",
+  email: "", // 留空则全站不显示邮箱，只保留下方 links 里的联系方式
   location: "杭州 · 中国",
   timezone: "Asia/Shanghai",
 
@@ -29,9 +29,7 @@ window.SITE = {
   ],
 
   links: [
-    { label: "GitHub", href: "https://github.com/37fxm", icon: "github" },
-    { label: "邮件", href: "mailto:3632893181@qq.com", icon: "mail" },
-    { label: "RSS", href: "#", icon: "rss" }
+    { label: "GitHub", href: "https://github.com/37fxm", icon: "github", primary: true }
   ],
 
   skills: [

@@ -1155,6 +1155,14 @@ section { position: relative; }
 
 .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
+.contact-hint {
+  max-width: 34ch;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
 .email-copy {
   display: inline-flex;
   align-items: center;
