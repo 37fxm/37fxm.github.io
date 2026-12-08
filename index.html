@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林深 · 全栈工程师与独立开发者</title>
+  <meta name="description" content="林深的个人博客：写 Web 性能、交互设计、工程化与开源维护。用代码把复杂的问题讲清楚。">
+  <meta name="author" content="林深">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="林深 · 全栈工程师与独立开发者">
+  <meta property="og:description" content="写 Web 性能、交互设计、工程化与开源维护。">
+  <meta property="og:url" content="https://linshen.dev">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 10v12h9' fill='none' stroke='%2305060a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <script>
+    /* 提前应用主题，避免闪烁：默认深色，只有用户主动切过浅色才用浅色 */
+    (function () {
+      try {
+        var stored = localStorage.getItem("ls-theme");
+        document.documentElement.setAttribute("data-theme", stored === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "林深",
+    "jobTitle": "全栈工程师",
+    "url": "https://linshen.dev",
+    "knowsAbout": ["Web 性能", "TypeScript", "React", "设计系统", "开源维护"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 背景层 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="wrap">
+      <div class="nav-bar">
+        <a class="brand" href="#top" aria-label="回到首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">linshen<span class="accent">.dev</span></span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="主导航">
+          <a href="#posts">文章</a>
+          <a href="#about">关于</a>
+          <a href="#skills">技能</a>
+          <a href="#timeline">经历</a>
+          <a href="#contact">联系</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="palette-btn" aria-label="打开命令面板" title="命令面板">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+            </svg>
+            <span class="kbd-hint">Ctrl <kbd>K</kbd></span>
+          </button>
+
+          <button type="button" class="icon-btn" id="theme-btn" aria-label="切换到浅色模式" title="浅色模式">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-badge" data-reveal>
+              <span class="dot" aria-hidden="true"></span>
+              <strong>正在接单</strong>
+              <span>远程 / 兼职技术顾问</span>
+              <span class="pill">OPEN</span>
+            </div>
+
+            <h1 class="hero-title" data-reveal style="--d:60ms">
+              <span class="line">把复杂留给</span>
+              <span class="line">自己，把<span class="grad">简单</span></span>
+              <span class="line">交给用户。</span>
+            </h1>
+
+            <p class="hero-sub" data-reveal style="--d:120ms">
+              <span class="prompt">$ whoami →</span>
+              <span class="typed" data-typed>全栈工程师</span><span class="caret" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-lead" data-reveal style="--d:180ms">
+              我是<strong>林深</strong>，一个写代码也写文字的人。关注 Web 性能、交互设计与工程化，
+              喜欢把复杂系统拆成可以讲清楚的小块。这里有我的<strong>技术笔记</strong>、
+              <strong>项目复盘</strong>和一些不太正经的思考。
+            </p>
+
+            <div class="hero-cta" data-reveal style="--d:240ms">
+              <a class="btn btn--primary" href="#posts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 5.5h16v13H4z"></path><path d="M8 9.5h8M8 13.5h5"></path>
+                </svg>
+                读文章
+              </a>
+              <a class="btn" href="#contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+                  <path d="m3.5 6 8.5 6.5L20.5 6"></path>
+                </svg>
+                聊聊合作
+              </a>
+            </div>
+
+            <div class="hero-stats" data-stats></div>
+          </div>
+
+          <div class="hero-visual" data-reveal style="--d:160ms">
+            <div class="terminal">
+              <div class="term-bar">
+                <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="term-title">~/linshen — zsh</span>
+              </div>
+              <div class="term-body">
+                <div class="term-line"><span class="c">➜</span><span class="k">~</span><span class="cm">whoami</span></div>
+                <div class="term-line"><span class="s">林深</span><span class="cm">/ full-stack engineer</span></div>
+                <div class="term-line"><span class="c">➜</span><span class="k">~</span><span class="cm">cat focus.json</span></div>
+                <div class="term-line"><span class="cm">{</span></div>
+                <div class="term-line"><span class="cm">&nbsp;&nbsp;"now":</span> <span class="s">"RSC / 设计系统"</span><span class="cm">,</span></div>
+                <div class="term-line"><span class="cm">&nbsp;&nbsp;"stack":</span> <span class="num">["TS","React","Node","Go"]</span><span class="cm">,</span></div>
+                <div class="term-line"><span class="cm">&nbsp;&nbsp;"status":</span> <span class="s">"building"</span></div>
+                <div class="term-line"><span class="cm">}</span></div>
+                <div class="term-line"><span class="c">➜</span><span class="k">~</span><span class="cm">npm run blog</span></div>
+                <div class="term-line"><span class="ok">✔</span><span class="cm">ready in</span> <span class="num">0.42s</span> <span class="cm">— 0 dependencies</span></div>
+                <div class="term-line"><span class="c">➜</span><span class="k">~</span><span class="term-caret" aria-hidden="true"></span></div>
+              </div>
+            </div>
+
+            <div class="float-badge float-badge--a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"></path></svg>
+              Lighthouse <span class="u">100</span>
+            </div>
+            <div class="float-badge float-badge--b">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5 5L20 7"></path></svg>
+              零依赖 · <span class="u">60KB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 滚动字幕 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>TypeScript <b class="sep">/</b> React <b class="sep">/</b> Node.js <b class="sep">/</b> Go <b class="sep">/</b> CSS Architecture <b class="sep">/</b> Design Systems <b class="sep">/</b> Performance <b class="sep">/</b> Open Source <b class="sep">/</b> Technical Writing <b class="sep">/</b></span>
+      </div>
+      <div class="marquee-track">
+        <span>TypeScript <b class="sep">/</b> React <b class="sep">/</b> Node.js <b class="sep">/</b> Go <b class="sep">/</b> CSS Architecture <b class="sep">/</b> Design Systems <b class="sep">/</b> Performance <b class="sep">/</b> Open Source <b class="sep">/</b> Technical Writing <b class="sep">/</b></span>
+      </div>
+    </div>
+
+    <!-- 文章 -->
+    <section class="section" id="posts">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Writing / 文章</p>
+            <h2 class="section-title" data-reveal style="--d:60ms">最近的<span class="dim">笔记</span></h2>
+          </div>
+          <p class="section-desc" data-reveal style="--d:90ms">
+            写架构取舍、性能细节和踩过的坑。不追热点，只写自己验证过的东西。
+          </p>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="按标签筛选文章"></div>
+        <div class="posts-grid" id="posts-grid"></div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>About / 关于</p>
+            <h2 class="section-title" data-reveal style="--d:60ms">写代码的<span class="dim">人</span></h2>
+          </div>
+          <p class="section-desc" data-reveal style="--d:90ms">
+            八年工程经验，五年带团队。相信好的抽象比聪明的实现更重要。
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <aside class="avatar-card" data-reveal>
+            <div class="avatar" aria-hidden="true"><span data-initial>林</span></div>
+            <h3 class="avatar-name">林深</h3>
+            <p class="avatar-meta">@linshen · 杭州 / GMT+8</p>
+            <ul class="avatar-facts">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg> 杭州 · 中国</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V12l3.2 2"></path></svg> 工作时间 10:00 — 19:00</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect><path d="m3.5 6 8.5 6.5L20.5 6"></path></svg> <span data-email>hi@linshen.dev</span></li>
+            </ul>
+          </aside>
+
+          <div class="about-copy" data-reveal style="--d:80ms">
+            <p>
+              我是一名全栈工程师，目前在一家做开发者工具的公司负责前端架构。日常工作是设计系统、
+              性能治理，以及和产品一起把「应该怎么做」变成「可以怎么做」。
+            </p>
+            <p>
+              业余时间维护几个开源项目，写一些关于工程实践的长文。我相信技术的价值不在于它有多新，
+              而在于它能不能让下一个人少走一段路。所以这个博客里更多的是<strong>过程和取舍</strong>，
+              而不是结论。
+            </p>
+            <p>
+              如果你也在做类似的事情，欢迎来信聊聊——无论是合作、技术问题，还是你觉得我哪里写错了。
+            </p>
+
+            <div class="about-points">
+              <div class="about-point">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"></path></svg>
+                  性能极客
+                </h4>
+                <p>把性能预算写进 CI，让体验退化在合并前就被拦住。</p>
+              </div>
+              <div class="about-point">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 13 9 5 9-5"></path></svg>
+                  设计系统
+                </h4>
+                <p>从 Token 到组件，搭一套能活三年的前端基础设施。</p>
+              </div>
+              <div class="about-point">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 8-5 4 5 4M15 8l5 4-5 4"></path></svg>
+                  开源维护
+                </h4>
+                <p>维护 3 个被广泛使用的库，学会了对不合理的需求说不。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Stack / 技能</p>
+            <h2 class="section-title" data-reveal style="--d:60ms">工具箱<span class="dim">与熟练度</span></h2>
+          </div>
+          <p class="section-desc" data-reveal style="--d:90ms">
+            百分比只是自我评估，不代表绝对水平。真正的能力在项目里。
+          </p>
+        </div>
+        <div class="skills-grid" data-skills></div>
+      </div>
+    </section>
+
+    <!-- 经历 -->
+    <section class="section" id="timeline">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Timeline / 经历</p>
+            <h2 class="section-title" data-reveal style="--d:60ms">一条<span class="dim">时间线</span></h2>
+          </div>
+          <p class="section-desc" data-reveal style="--d:90ms">
+            从写第一行 jQuery 到今天，大概就是这些节点。
+          </p>
+        </div>
+        <div class="timeline" data-timeline></div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact" data-reveal>
+          <div class="contact-inner">
+            <div>
+              <p class="eyebrow">Contact / 联系</p>
+              <h2 class="contact-title">有想法？<br>我们<span class="grad">聊聊</span>。</h2>
+              <p class="contact-note">
+                接受技术咨询、远程合作与写作邀约。通常 24 小时内回复，周末可能慢一点。
+              </p>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="email-copy" id="copy-email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"></rect><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"></path></svg>
+                <span data-email>hi@linshen.dev</span>
+              </button>
+              <div class="contact-links" data-links></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> 林深 · 用 HTML / CSS / JS 手写</span>
+      <div class="footer-links">
+        <a href="#posts">文章</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+        <a href="https://github.com/37fxm" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <span class="footer-status"><span class="dot" aria-hidden="true"></span> 所有系统运行中</span>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+  </button>
+
+  <!-- 文章弹层 -->
+  <div class="modal" id="post-modal" role="dialog" aria-modal="true" aria-label="文章阅读" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-progress" aria-hidden="true"><i></i></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 命令面板 -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="命令面板" aria-hidden="true">
+    <div class="palette-box">
+      <div class="palette-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+        </svg>
+        <input id="palette-input" type="text" placeholder="搜索文章、页面或命令…" autocomplete="off" spellcheck="false" aria-label="搜索">
+        <span class="palette-esc">ESC</span>
+      </div>
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <!-- 提示条 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 12.5 5.2 5L20 7"></path></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <script src="assets/js/site.config.js"></script>
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

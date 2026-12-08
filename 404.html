@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · 页面走丢了 | 林深</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 10v12h9' fill='none' stroke='%2305060a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    .err-wrap {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .err-code {
+      font-family: var(--font-mono);
+      font-size: clamp(5rem, 20vw, 11rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 40px rgba(34, 211, 238, 0.25));
+    }
+    .err-title { font-size: clamp(1.3rem, 4vw, 1.9rem); margin: 10px 0 14px; }
+    .err-text {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      margin-bottom: 30px;
+    }
+    .err-log {
+      display: inline-block;
+      text-align: left;
+      margin-bottom: 34px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      line-height: 1.9;
+    }
+    .err-log .c { color: var(--cyan); }
+    .err-log .r { color: var(--danger); }
+    .err-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <main class="err-wrap">
+    <div>
+      <div class="err-code">404</div>
+      <h1 class="err-title">这个页面不存在 / 已经被删掉了</h1>
+      <p class="err-text">你访问的地址没有对应的内容，可能是链接过期了。</p>
+
+      <div class="err-log">
+        <div><span class="c">➜</span> GET <span id="err-path">/unknown</span></div>
+        <div><span class="r">✖ 404</span> &nbsp;Not Found</div>
+        <div><span class="c">➜</span> 建议返回首页重新导航</div>
+      </div>
+
+      <div class="err-actions">
+        <a class="btn btn--primary" href="/">回到首页</a>
+        <a class="btn" href="/#posts">看看文章</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("err-path").textContent = location.pathname || "/";
+  </script>
+</body>
+</html>
