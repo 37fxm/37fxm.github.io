@@ -2,10 +2,11 @@
    站点配置 —— 改这里就能把模板变成你自己的博客
    ============================================================ */
 window.SITE = {
-  name: "林深",
-  latin: "LIN SHEN",
-  handle: "linshen",
-  domain: "linshen.dev",
+  name: "37fxm",
+  initial: "37",
+  latin: "37FXM",
+  handle: "37fxm",
+  domain: "37fxm.github.io",
   role: "全栈工程师 · 独立开发者",
   roles: [
     "全栈工程师",
@@ -15,20 +16,21 @@ window.SITE = {
   ],
   bio: "我写代码，也写关于代码的思考。关注 Web 性能、交互设计与工程化，喜欢把复杂系统拆成可以讲清楚的小块。目前在一家做开发者工具的公司负责前端架构，业余时间维护几个开源项目。",
 
-  email: "hi@linshen.dev",
+  email: "3632893181@qq.com",
   location: "杭州 · 中国",
   timezone: "Asia/Shanghai",
 
+  /* value 支持自动统计：auto:posts / auto:tags / auto:skills / auto:minutes */
   stats: [
-    { value: "8", suffix: "年", label: "工程经验" },
-    { value: "42", suffix: "篇", label: "技术笔记" },
-    { value: "12", suffix: "个", label: "开源项目" },
-    { value: "3.2", suffix: "k", label: "GitHub Stars" }
+    { value: "auto:posts", suffix: "篇", label: "技术笔记" },
+    { value: "auto:tags", suffix: "个", label: "主题标签" },
+    { value: "auto:skills", suffix: "项", label: "技术栈" },
+    { value: "auto:minutes", suffix: "min", label: "总阅读时长" }
   ],
 
   links: [
     { label: "GitHub", href: "https://github.com/37fxm", icon: "github" },
-    { label: "邮件", href: "mailto:hi@linshen.dev", icon: "mail" },
+    { label: "邮件", href: "mailto:3632893181@qq.com", icon: "mail" },
     { label: "RSS", href: "#", icon: "rss" }
   ],
 

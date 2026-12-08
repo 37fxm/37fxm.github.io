@@ -1,5 +1,5 @@
 /* ============================================================
-   linshen.dev — 交互脚本
+   37fxm.github.io — 交互脚本
    纯原生 JS，无构建、无依赖
    ============================================================ */
 (function () {
@@ -95,17 +95,28 @@
     return icons[name] || "";
   }
 
+  function statValue(value) {
+    var minutes = POSTS.reduce(function (sum, p) { return sum + (Number(p.readingTime) || 0); }, 0);
+    if (value === "auto:posts") return String(POSTS.length);
+    if (value === "auto:tags") return String(allTags().length);
+    if (value === "auto:skills") {
+      return String((SITE.skills || []).reduce(function (n, g) { return n + (g.items || []).length; }, 0));
+    }
+    if (value === "auto:minutes") return String(minutes);
+    return value;
+  }
+
   function renderProfile() {
     // 头像首字
     var initialEl = $("[data-initial]");
-    if (initialEl && SITE.name) initialEl.textContent = SITE.name.slice(0, 1);
+    if (initialEl) initialEl.textContent = SITE.initial || (SITE.name || "?").slice(0, 1);
 
     // 统计
     var statsEl = $("[data-stats]");
     if (statsEl && SITE.stats) {
       statsEl.innerHTML = SITE.stats.map(function (s, i) {
         return '<div class="stat" data-reveal style="--d:' + (i * 70) + 'ms">' +
-          '<div class="stat-value">' + escapeHtml(s.value) + '<span class="unit">' + escapeHtml(s.suffix || "") + '</span></div>' +
+          '<div class="stat-value">' + escapeHtml(statValue(s.value)) + '<span class="unit">' + escapeHtml(s.suffix || "") + '</span></div>' +
           '<span class="stat-label">' + escapeHtml(s.label) + '</span>' +
           '</div>';
       }).join("");

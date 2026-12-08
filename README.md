@@ -1,4 +1,4 @@
-# linshen.dev — 科技风个人博客
+# 37fxm.github.io — 科技风个人博客
 
 一个零依赖、零构建的纯静态个人博客。深色霓虹 + 网格 + 粒子背景，自带文章阅读弹层、标签筛选、命令面板（Ctrl/⌘ + K）、深浅色主题与阅读进度。
 
@@ -40,13 +40,13 @@
 
 ```js
 window.SITE = {
-  name: "林深",            // 显示名
-  handle: "linshen",       // 社交 handle
-  domain: "linshen.dev",   // 品牌域名
+  name: "37fxm",           // 显示名
+  handle: "37fxm",          // 社交 handle
+  domain: "37fxm.github.io",// 品牌域名
   role: "全栈工程师 · 独立开发者",
   roles: ["全栈工程师", "开源爱好者"],   // 首页打字机轮播
   bio: "...",
-  email: "hi@linshen.dev",
+  email: "3632893181@qq.com",
   location: "杭州 · 中国",
   stats: [...],            // 首页四个数字
   links: [...],            // 社交按钮
@@ -114,5 +114,5 @@ python -m http.server 8080
 
 ## 说明
 
-- 页面中的人名、邮箱、GitHub 链接均为示例占位，请按上面步骤替换。
+- 站点已绑定真实身份（`37fxm` / `3632893181@qq.com`），但自我介绍、技能、时间线仍是示例文案，建议在 `site.config.js` 里换成你的真实经历。
 - 没有任何第三方请求（无 CDN、无字体、无统计脚本），首屏完全离线可用。
